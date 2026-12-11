@@ -12,12 +12,21 @@ public class Patron {
     private int id;
     private String name;
     private String phone;
+    private String email;
     private final List<Book> books = new ArrayList<>();
     
     public Patron(int id, String name, String phone) {
         this.id = id;
         this.name = name;
         this.phone = phone;
+        this.email = "";
+    }
+
+    public Patron(int id, String name, String phone, String email) {
+        this.id = id;
+        this.name = name;
+        this.phone = phone;
+        this.email = email;
     }
 
     public int getId() {
@@ -34,6 +43,14 @@ public class Patron {
 
     public List<Book> getBooks() {
         return Collections.unmodifiableList(books);
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
     
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
