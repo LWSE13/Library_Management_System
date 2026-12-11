@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import bcu.de26.librarysystem.main.LibraryException;
 import bcu.de26.librarysystem.model.Library;
+import bcu.de26.librarysystem.model.Patron;
 
 public class AddPatron implements Command {
 
@@ -17,7 +18,13 @@ public class AddPatron implements Command {
 
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
-        // TODO: implementation here
+        int maxId = 0;
+        if (library.getPatrons().size() > 0) {
+            int lastIndex = library.getPatrons().size() - 1;
+            maxId = library.getPatrons().get(lastIndex).getId();
+        }
+        Patron patron = new Patron(++maxId, name, phone);
+        library.addPatron(patron);
+        System.out.println("Patron #" + patron.getId() + " added.");
     }
 }
- 
