@@ -11,10 +11,6 @@ public class ListPatrons implements Command{
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         List<Patron> patrons = library.getPatrons();
-
-        for (Patron Patron : patrons) {
-            System.out.println(Patron.getId() + "-" + Patron.getName());
-        }
         int noOfPatrons = (patrons.size());
         if (noOfPatrons == 0) {
             System.out.println("No patrons exist");
@@ -23,5 +19,10 @@ public class ListPatrons implements Command{
         } else {
             System.out.println(noOfPatrons + " Patrons");
         }
+        System.out.println("---------");
+        for (Patron Patron : patrons) {
+            System.out.println(Patron.getId() + "-" + Patron.getName());
+        }
+        System.out.println("---------");
     }
 }
