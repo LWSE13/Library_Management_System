@@ -14,6 +14,7 @@ import bcu.de26.librarysystem.commands.ListBooks;
 import bcu.de26.librarysystem.commands.LoadGUI;
 import bcu.de26.librarysystem.commands.ShowPatron;
 import bcu.de26.librarysystem.commands.ShowBook;
+import bcu.de26.librarysystem.commands.BorrowBook;
 
 public class CommandParser {
     
@@ -64,7 +65,7 @@ public class CommandParser {
                 int bookID = Integer.parseInt(parts[2]);
 
                 if (cmd.equals("borrow")) {
-                    
+                    return new BorrowBook(patronID, bookID);
                 } else if (cmd.equals("renew")) {
                     
                 } else if (cmd.equals("return")) {
