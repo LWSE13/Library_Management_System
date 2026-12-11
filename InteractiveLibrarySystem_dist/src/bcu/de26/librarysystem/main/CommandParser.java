@@ -3,14 +3,17 @@ package bcu.de26.librarysystem.main;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.*;
+
+import bcu.de26.librarysystem.model.Library;
 
 import bcu.de26.librarysystem.commands.AddBook;
+import bcu.de26.librarysystem.commands.AddPatron;
 import bcu.de26.librarysystem.commands.Command;
 import bcu.de26.librarysystem.commands.Help;
 import bcu.de26.librarysystem.commands.ListBooks;
 import bcu.de26.librarysystem.commands.LoadGUI;
 import bcu.de26.librarysystem.commands.ShowPatron;
+import bcu.de26.librarysystem.commands.ShowBook;
 
 public class CommandParser {
     
@@ -31,14 +34,20 @@ public class CommandParser {
                 
                 return new AddBook(title, author, publicationYear);
             } else if (cmd.equals("addpatron")) {
-                
+                BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+                System.out.print("Name: ");
+                String name = br.readLine();
+                System.out.print("Phone: ");
+                String phone = br.readLine();
+
+                return new AddPatron(name, phone);
             } else if (cmd.equals("loadgui")) {
                 return new LoadGUI();
             } else if (parts.length == 1) {
                 if (line.equals("listbooks")) {
                     return new ListBooks();
                 } else if (line.equals("listpatrons")) {
-                     
+                    
                 } else if (line.equals("help")) {
                     return new Help();
                 }
@@ -46,7 +55,7 @@ public class CommandParser {
                 int id = Integer.parseInt(parts[1]);
 
                 if (cmd.equals("showbook")) {
-                    
+                    return new ShowBook(id);
                 } else if (cmd.equals("showpatron")) {
                     return new ShowPatron(id);
                 }
