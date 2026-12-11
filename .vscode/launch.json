@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Library System",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "bcu.de26.librarysystem.main.Main",
+      "cwd": "${workspaceFolder}/InteractiveLibrarySystem_dist",
+      "console": "integratedTerminal"
+    }
+  ]
+}
