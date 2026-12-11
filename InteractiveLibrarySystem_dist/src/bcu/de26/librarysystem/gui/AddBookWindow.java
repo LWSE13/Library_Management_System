@@ -99,5 +99,4 @@ public class AddBookWindow extends JFrame implements ActionListener {
             JOptionPane.showMessageDialog(this, ex, "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
 }

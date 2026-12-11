@@ -7,6 +7,7 @@ import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
 
 public class ShowBook implements Command {
+    
     private final int bookId;
 
     public ShowBook(int bookId) {

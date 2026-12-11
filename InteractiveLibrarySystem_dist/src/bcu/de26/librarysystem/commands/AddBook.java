@@ -21,13 +21,12 @@ public class AddBook implements  Command {
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         int maxId = 0;
-    	if (library.getBooks().size() > 0) {
-    		int lastIndex = library.getBooks().size() - 1;
+        if (library.getBooks().size() > 0) {
+            int lastIndex = library.getBooks().size() - 1;
             maxId = library.getBooks().get(lastIndex).getId();
-    	}
+        }
         Book book = new Book(++maxId, title, author, publicationYear);
         library.addBook(book);
         System.out.println("Book #" + book.getId() + " added.");
     }
 }
- 
