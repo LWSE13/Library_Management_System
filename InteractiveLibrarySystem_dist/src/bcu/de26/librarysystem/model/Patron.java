@@ -37,11 +37,19 @@ public class Patron {
     }
     
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+        if (book.isOnLoan()) {
+            throw new LibraryException("This book is on loan and cant be borrowed.");
+        }
+        Loan Loan = new Loan(this, book, LocalDate.now(), dueDate);
+        book.setLoan(Loan);
+        addBook(book);
     }
 
     public void renewBook(Book book, LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+        if (!books.contains(book)) {
+            throw new LibraryException("This book is not being borrowed by this patron.");
+        }
+        book.setDueDate(dueDate);
     }
 
     public void returnBook(Book book) throws LibraryException {
