@@ -1,8 +1,5 @@
-package bcu.cmp5332.librarysystem.gui;
+package bcu.de26.librarysystem.gui;
 
-import bcu.cmp5332.librarysystem.commands.AddBook;
-import bcu.cmp5332.librarysystem.commands.Command;
-import bcu.cmp5332.librarysystem.main.LibraryException;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -16,6 +13,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
+
+import bcu.de26.librarysystem.commands.AddBook;
+import bcu.de26.librarysystem.commands.Command;
+import bcu.de26.librarysystem.main.LibraryException;
 
 public class AddBookWindow extends JFrame implements ActionListener {
 

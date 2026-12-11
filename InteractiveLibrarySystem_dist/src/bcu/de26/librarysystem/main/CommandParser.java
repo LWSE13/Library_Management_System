@@ -1,14 +1,15 @@
-package bcu.cmp5332.librarysystem.main;
+package bcu.de26.librarysystem.main;
 
-import bcu.cmp5332.librarysystem.commands.LoadGUI;
-import bcu.cmp5332.librarysystem.commands.ListBooks;
-import bcu.cmp5332.librarysystem.commands.AddBook;
-import bcu.cmp5332.librarysystem.commands.Command;
-import bcu.cmp5332.librarysystem.commands.Help;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.*;
+
+import bcu.de26.librarysystem.commands.AddBook;
+import bcu.de26.librarysystem.commands.Command;
+import bcu.de26.librarysystem.commands.Help;
+import bcu.de26.librarysystem.commands.ListBooks;
+import bcu.de26.librarysystem.commands.LoadGUI;
 
 public class CommandParser {
     
