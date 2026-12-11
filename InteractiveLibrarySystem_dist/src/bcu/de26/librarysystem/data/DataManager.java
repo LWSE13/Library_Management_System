@@ -12,4 +12,3 @@ public interface DataManager {
     public void loadData(Library library) throws IOException, LibraryException;
     public void storeData(Library library) throws IOException;
 }
- 
