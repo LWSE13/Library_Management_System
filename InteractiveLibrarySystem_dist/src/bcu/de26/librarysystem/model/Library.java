@@ -19,16 +19,23 @@ public class Library {
         return Collections.unmodifiableList(out);
     }
 
+    public List<Patron> getPatrons() {
+        List<Patron> out = new ArrayList<>(patrons.values());
+        return Collections.unmodifiableList(out);
+    }
+
     public Book getBookByID(int id) throws LibraryException {
         if (!books.containsKey(id)) {
-            throw new LibraryException("There is no such book with that ID.");
+            throw new LibraryException("There is no book with that ID.");
         }
         return books.get(id);
     }
 
     public Patron getPatronByID(int id) throws LibraryException {
-        // TODO: implementation here
-        return null;
+        if (!patrons.containsKey(id)) {
+            throw new LibraryException("There is no patron with that ID.");
+        }
+        return patrons.get(id);
     }
 
     public void addBook(Book book) {
@@ -39,7 +46,9 @@ public class Library {
     }
 
     public void addPatron(Patron patron) {
-        // TODO: implementation here
+        if (patrons.containsKey(patron.getId())) {
+            throw new IllegalArgumentException("Duplicate patron ID.");
+        }
+        patrons.put(patron.getId(), patron);
     }
 }
- 

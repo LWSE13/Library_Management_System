@@ -57,8 +57,16 @@ public class Book {
     }
 
     public String getDetailsLong() {
-        // TODO: implementation here
-        return null;
+        StringBuilder sb = new StringBuilder();
+        sb.append("Book #").append(id).append("\n");
+        sb.append("Title: ").append(title).append("\n");
+        sb.append("Author: ").append(author).append("\n");
+        sb.append("Publication Year: ").append(publicationYear).append("\n");
+        sb.append("Status: ").append(getStatus()).append("\n");
+        if (isOnLoan()) {
+            sb.append("Due Date: ").append(getDueDate());
+        }
+        return sb.toString();
     }
     
     public boolean isOnLoan() {
@@ -66,13 +74,19 @@ public class Book {
     }
     
     public String getStatus() {
-        // TODO: implementation here
-        return null;
+        if (isOnLoan()) {
+            return "On loan";
+        } else {
+            return "Available";
+        }
     }
 
     public LocalDate getDueDate() {
-        // TODO: implementation here
-        return null;
+        if (loan != null) {
+            return loan.getDueDate();
+        } else {
+            return null;
+        }
     }
     
     public void setDueDate(LocalDate dueDate) throws LibraryException {
