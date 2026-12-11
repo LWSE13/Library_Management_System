@@ -9,6 +9,7 @@ public class Library {
     private final int loanPeriod = 7;
     private final Map<Integer, Patron> patrons = new TreeMap<>();
     private final Map<Integer, Book> books = new TreeMap<>();
+    private final Map<Integer, Loan> loans = new TreeMap<>();
 
     public int getLoanPeriod() {
         return loanPeriod;
@@ -21,6 +22,11 @@ public class Library {
 
     public List<Patron> getPatrons() {
         List<Patron> out = new ArrayList<>(patrons.values());
+        return Collections.unmodifiableList(out);
+    }
+
+    public List<Loan> getLoans() {
+        List<Loan> out = new ArrayList<>(loans.values());
         return Collections.unmodifiableList(out);
     }
 
@@ -38,6 +44,13 @@ public class Library {
         return patrons.get(id);
     }
 
+    public Loan getLoanByBookID(int id) throws LibraryException {
+        if (!loans.containsKey(id)) {
+            throw new LibraryException("There is no loan associated with that book ID.");
+        }
+        return loans.get(id);
+    }
+
     public void addBook(Book book) {
         if (books.containsKey(book.getId())) {
             throw new IllegalArgumentException("Duplicate book ID.");
@@ -50,5 +63,18 @@ public class Library {
             throw new IllegalArgumentException("Duplicate patron ID.");
         }
         patrons.put(patron.getId(), patron);
+    }
+
+    public void addLoan(Loan loan) {
+        if (loans.containsKey(loan.getBook().getId())) {
+            throw new IllegalArgumentException("Duplicate loan ID.");
+        }
+        loans.put(loan.getBook().getId(), loan);
+    }
+
+    public void removeLoan(Loan loan) {
+        // TODO (8.1 loan history): this removes the loan entirely, so no history is kept.
+        // If we do 8.1, keep the loan and mark it as returned instead.    
+        loans.remove(loan.getBook().getId());
     }
 }

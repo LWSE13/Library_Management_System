@@ -13,29 +13,22 @@ public class LibraryData {
     
     // runs only once when the object gets loaded to memory
     static {
+        dataManagers.add(new PatronDataManager());
         dataManagers.add(new BookDataManager());
-        
-        /* Uncomment the two lines below when the implementation of their 
-        loadData() and storeData() methods is complete */
-        // dataManagers.add(new PatronDataManager());
-        // dataManagers.add(new LoanDataManager());
+        dataManagers.add(new LoanDataManager());
     }
     
     public static Library load() throws LibraryException, IOException {
-
         Library library = new Library();
-        for (DataManager dm : dataManagers) {
+        for (DataManager dm: dataManagers) {
             dm.loadData(library);
         }
         return library;
     }
 
     public static void store(Library library) throws IOException {
-
-        for (DataManager dm : dataManagers) {
+        for (DataManager dm: dataManagers) {
             dm.storeData(library);
         }
     }
-    
 }
- 
