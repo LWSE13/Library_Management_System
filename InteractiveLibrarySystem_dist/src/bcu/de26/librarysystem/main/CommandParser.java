@@ -10,6 +10,7 @@ import bcu.de26.librarysystem.commands.Command;
 import bcu.de26.librarysystem.commands.Help;
 import bcu.de26.librarysystem.commands.ListBooks;
 import bcu.de26.librarysystem.commands.LoadGUI;
+import bcu.de26.librarysystem.commands.ShowPatron;
 
 public class CommandParser {
     
@@ -47,7 +48,7 @@ public class CommandParser {
                 if (cmd.equals("showbook")) {
                     
                 } else if (cmd.equals("showpatron")) {
-                    
+                    return new ShowPatron(id);
                 }
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);
