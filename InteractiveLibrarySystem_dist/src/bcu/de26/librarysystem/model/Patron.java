@@ -40,8 +40,8 @@ public class Patron {
         if (book.isOnLoan()) {
             throw new LibraryException("This book is on loan and cant be borrowed.");
         }
-        Loan Loan = new Loan(this, book, LocalDate.now(), dueDate);
-        book.setLoan(Loan);
+        Loan loan = new Loan(this, book, LocalDate.now(), dueDate);
+        book.setLoan(loan);
         addBook(book);
     }
 
