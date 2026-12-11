@@ -11,6 +11,7 @@ import bcu.de26.librarysystem.commands.AddPatron;
 import bcu.de26.librarysystem.commands.Command;
 import bcu.de26.librarysystem.commands.Help;
 import bcu.de26.librarysystem.commands.ListBooks;
+import bcu.de26.librarysystem.commands.ListPatrons;
 import bcu.de26.librarysystem.commands.LoadGUI;
 import bcu.de26.librarysystem.commands.ShowPatron;
 import bcu.de26.librarysystem.commands.ShowBook;
@@ -47,7 +48,7 @@ public class CommandParser {
                 if (line.equals("listbooks")) {
                     return new ListBooks();
                 } else if (line.equals("listpatrons")) {
-                    
+                    return new ListPatrons();
                 } else if (line.equals("help")) {
                     return new Help();
                 }
