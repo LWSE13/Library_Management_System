@@ -40,7 +40,7 @@ public class BookDataManager implements DataManager {
     @Override
     public void storeData(Library library) throws IOException {
         try (PrintWriter out = new PrintWriter(new FileWriter(RESOURCE))) {
-            for (Book book : library.getBooks()) {
+            for (Book book: library.getBooks()) {
                 out.print(book.getId() + SEPARATOR);
                 out.print(book.getTitle() + SEPARATOR);
                 out.print(book.getAuthor() + SEPARATOR);
@@ -50,4 +50,3 @@ public class BookDataManager implements DataManager {
         }
     }
 }
- 

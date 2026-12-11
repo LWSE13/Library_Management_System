@@ -15,7 +15,7 @@ public class Loan {
         this.startDate = startDate;
         this.dueDate = dueDate;
     }
-    
+
     public Patron getPatron() {
         return patron;
     }

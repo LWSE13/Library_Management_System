@@ -4,12 +4,16 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import bcu.de26.librarysystem.model.Library;
+
 import bcu.de26.librarysystem.commands.AddBook;
 import bcu.de26.librarysystem.commands.AddPatron;
 import bcu.de26.librarysystem.commands.Command;
 import bcu.de26.librarysystem.commands.Help;
 import bcu.de26.librarysystem.commands.ListBooks;
 import bcu.de26.librarysystem.commands.LoadGUI;
+import bcu.de26.librarysystem.commands.ShowPatron;
+import bcu.de26.librarysystem.commands.ShowBook;
 
 public class CommandParser {
     
@@ -35,7 +39,7 @@ public class CommandParser {
                 String name = br.readLine();
                 System.out.print("Phone: ");
                 String phone = br.readLine();
-                
+
                 return new AddPatron(name, phone);
             } else if (cmd.equals("loadgui")) {
                 return new LoadGUI();
@@ -51,9 +55,9 @@ public class CommandParser {
                 int id = Integer.parseInt(parts[1]);
 
                 if (cmd.equals("showbook")) {
-                    
+                    return new ShowBook(id);
                 } else if (cmd.equals("showpatron")) {
-                    
+                    return new ShowPatron(id);
                 }
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);

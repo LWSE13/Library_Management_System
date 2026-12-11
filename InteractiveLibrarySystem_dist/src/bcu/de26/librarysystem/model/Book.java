@@ -62,9 +62,9 @@ public class Book {
         sb.append("Title: ").append(title).append("\n");
         sb.append("Author: ").append(author).append("\n");
         sb.append("Publication Year: ").append(publicationYear).append("\n");
-        sb.append("Status: ").append(getStatus()).append("\n");
+        sb.append("Status: ").append(getStatus());
         if (isOnLoan()) {
-            sb.append("Due Date: ").append(getDueDate());
+            sb.append("\nDue Date: ").append(getDueDate());
         }
         return sb.toString();
     }
