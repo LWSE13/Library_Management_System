@@ -11,12 +11,12 @@ public class BorrowBook implements Command {
     private final int patronId;
     private final int bookId;
 
-        public BorrowBook(int patronId, int bookId) {
+    public BorrowBook(int patronId, int bookId) {
         this.patronId = patronId;
         this.bookId = bookId;
     }
 
-        @Override
+    @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         Patron patron = library.getPatronByID(patronId);
         Book book = library.getBookByID(bookId);
