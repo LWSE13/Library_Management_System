@@ -14,13 +14,14 @@ import bcu.de26.librarysystem.main.LibraryException;
 import bcu.de26.librarysystem.model.Library;
 
 public class LibraryData {
-    
-    private static final List<DataManager> dataManagers = new ArrayList<>();
-    private static final List<Path> dataFiles = Arrays.asList(
+
+    public static final List<Path> dataFiles = Arrays.asList(
         Paths.get("./resources/data/patrons.txt"),
         Paths.get("./resources/data/books.txt"),
         Paths.get("./resources/data/loans.txt")
     );
+
+    private static final List<DataManager> dataManagers = new ArrayList<>();
     
     // runs only once when the object gets loaded to memory
     static {

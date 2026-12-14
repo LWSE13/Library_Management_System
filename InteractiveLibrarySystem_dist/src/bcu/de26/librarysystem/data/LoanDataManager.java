@@ -16,7 +16,7 @@ import bcu.de26.librarysystem.model.Library;
 
 public class LoanDataManager implements DataManager {
     
-    public final String RESOURCE = "./resources/data/loans.txt";
+    private static final String RESOURCE = LibraryData.dataFiles.get(2).toString();
 
     @Override
     public void loadData(Library library) throws IOException, LibraryException {

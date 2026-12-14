@@ -12,7 +12,7 @@ import bcu.de26.librarysystem.model.Library;
 
 public class PatronDataManager implements DataManager {
 
-    private final String RESOURCE = "./resources/data/patrons.txt";
+    private static final String RESOURCE = LibraryData.dataFiles.get(0).toString();
     
     @Override
     public void loadData(Library library) throws IOException, LibraryException {
