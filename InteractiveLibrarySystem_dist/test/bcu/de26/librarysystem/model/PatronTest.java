@@ -2,7 +2,6 @@ package bcu.de26.librarysystem.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.beans.Transient;
 
 import org.junit.jupiter.api.Test;
 
