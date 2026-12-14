@@ -20,9 +20,7 @@ public interface Command {
             + "\tloadgui                         loads the GUI version of the app*\n"
             + "\thelp                            prints this help message*\n"
             + "\texit                            exits the program*";
-
     
     public void execute(Library library, LocalDate currentDate) throws LibraryException;
     
 }
- 
