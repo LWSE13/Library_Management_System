@@ -26,4 +26,9 @@ public class BorrowBook implements Command {
         library.addLoan(book.getLoan());
         System.out.println(patron.getName() + " Borrowed " + book.getTitle() + " due " + dueDate);
     }
-}    
+
+    @Override
+    public boolean changesState() {
+        return true;
+    }
+}

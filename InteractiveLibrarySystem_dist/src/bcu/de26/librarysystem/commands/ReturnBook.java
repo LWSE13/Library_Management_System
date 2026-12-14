@@ -26,4 +26,9 @@ public class ReturnBook implements Command {
         library.removeLoan(loan);
         System.out.println(book.getDetailsShort() + " successfully returned.");
     }
+
+    @Override
+    public boolean changesState() {
+        return true;
+    }
 }
