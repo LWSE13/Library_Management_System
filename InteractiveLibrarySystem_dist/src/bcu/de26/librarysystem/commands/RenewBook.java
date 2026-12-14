@@ -28,4 +28,9 @@ public class RenewBook implements Command {
         patron.renewBook(book, dueDate);
         System.out.println(patron.getName() + " Renewed " + book.getTitle() + ". New Due Date " + dueDate);
     }
+
+    @Override
+    public boolean changesState() {
+        return true;
+    }
 }
