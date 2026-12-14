@@ -24,5 +24,6 @@ public class ReturnBook implements Command {
         Loan loan = book.getLoan();
         patron.returnBook(book);
         library.removeLoan(loan);
+        System.out.println(book.getDetailsShort() + " successfully returned.");
     }
 }
