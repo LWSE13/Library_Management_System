@@ -9,14 +9,20 @@ public class Book {
     private int id;
     private String title;
     private String author;
+    private String publisher;
     private String publicationYear;
 
     private Loan loan;
 
     public Book(int id, String title, String author, String publicationYear) {
+        this(id, title, author, "", publicationYear);
+    }
+
+    public Book(int id, String title, String author, String publisher, String publicationYear) {
         this.id = id;
         this.title = title;
         this.author = author;
+        this.publisher = publisher;
         this.publicationYear = publicationYear;
     }
 
@@ -44,6 +50,14 @@ public class Book {
         this.author = author;
     }
 
+    public String getPublisher() {
+        return publisher;
+    }
+
+    public void setPublisher(String publisher) {
+        this.publisher = publisher;
+    }
+
     public String getPublicationYear() {
         return publicationYear;
     }
@@ -61,6 +75,9 @@ public class Book {
         sb.append("Book #").append(id).append("\n");
         sb.append("Title: ").append(title).append("\n");
         sb.append("Author: ").append(author).append("\n");
+        if (publisher != null && !publisher.isEmpty()) {
+            sb.append("Publisher: ").append(publisher).append("\n");
+        }
         sb.append("Publication Year: ").append(publicationYear).append("\n");
         sb.append("Status: ").append(getStatus());
         if (isOnLoan()) {

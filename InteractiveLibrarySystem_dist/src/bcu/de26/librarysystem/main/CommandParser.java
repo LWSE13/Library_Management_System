@@ -4,8 +4,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import bcu.de26.librarysystem.model.Library;
-
 import bcu.de26.librarysystem.commands.AddBook;
 import bcu.de26.librarysystem.commands.AddPatron;
 import bcu.de26.librarysystem.commands.Command;
@@ -31,10 +29,12 @@ public class CommandParser {
                 String title = br.readLine();
                 System.out.print("Author: ");
                 String author = br.readLine();
+                System.out.print("Publisher: ");
+                String publisher = br.readLine();
                 System.out.print("Publication Year: ");
                 String publicationYear = br.readLine();
                 
-                return new AddBook(title, author, publicationYear);
+                return new AddBook(title, author, publisher, publicationYear);
             } else if (cmd.equals("addpatron")) {
                 BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
                 System.out.print("Name: ");
