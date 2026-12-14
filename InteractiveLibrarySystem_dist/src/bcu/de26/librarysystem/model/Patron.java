@@ -64,13 +64,17 @@ public class Patron {
 
     public void renewBook(Book book, LocalDate dueDate) throws LibraryException {
         if (!books.contains(book)) {
-            throw new LibraryException("This book is not being borrowed by this patron.");
+            throw new LibraryException("This book is not being borrowed by this patron. So they can't renew it.");
         }
         book.setDueDate(dueDate);
     }
 
     public void returnBook(Book book) throws LibraryException {
-        // TODO: implementation here
+        if (!books.contains(book)) {
+            throw new LibraryException("Book is not being borrowed by this patron");
+        }
+        books.remove(book);
+        book.returnToLibrary();
     }
     
     public void addBook(Book book) {

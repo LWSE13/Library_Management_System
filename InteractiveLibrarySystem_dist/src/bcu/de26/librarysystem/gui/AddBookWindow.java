@@ -16,6 +16,7 @@ import javax.swing.UIManager;
 
 import bcu.de26.librarysystem.commands.AddBook;
 import bcu.de26.librarysystem.commands.Command;
+import bcu.de26.librarysystem.main.CommandRunner;
 import bcu.de26.librarysystem.main.LibraryException;
 
 public class AddBookWindow extends JFrame implements ActionListener {
@@ -94,7 +95,7 @@ public class AddBookWindow extends JFrame implements ActionListener {
             String publicationYear = pubDateText.getText();
             // create and execute the AddBook Command
             Command addBook = new AddBook(title, author, publisher, publicationYear);
-            addBook.execute(mw.getLibrary(), LocalDate.now());
+            CommandRunner.run(addBook, mw.getLibrary(), LocalDate.now());
             // refresh the view with the list of books
             mw.displayBooks();
             // hide (close) the AddBookWindow

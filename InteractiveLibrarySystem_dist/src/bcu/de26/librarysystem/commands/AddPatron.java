@@ -33,4 +33,9 @@ public class AddPatron implements Command {
         library.addPatron(patron);
         System.out.println("Patron #" + patron.getId() + " added.");
     }
+
+    @Override
+    public boolean changesState() {
+        return true;
+    }
 }

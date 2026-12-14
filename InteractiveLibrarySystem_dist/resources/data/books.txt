@@ -2,3 +2,4 @@
 23::Nineteen Eighty-Four::George Orwell::Secker & Warburg::1949::
 42::The Hitchhiker's Guide to the Galaxy::Douglas Adams::Pan Books::1979::
 43::The War of The Worlds::H.G. Wells::William Heinemann::1898::
+44::Berserk::Kentaro Miura::Dark Horse Comics::2019::

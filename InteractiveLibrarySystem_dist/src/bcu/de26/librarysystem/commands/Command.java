@@ -22,5 +22,8 @@ public interface Command {
             + "\texit                            exits the program*";
     
     public void execute(Library library, LocalDate currentDate) throws LibraryException;
-    
+
+    public default boolean changesState() {
+        return false;
+    }
 }
