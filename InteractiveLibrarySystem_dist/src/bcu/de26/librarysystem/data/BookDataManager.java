@@ -12,8 +12,8 @@ import bcu.de26.librarysystem.model.Library;
 
 public class BookDataManager implements DataManager {
     
-    private final String RESOURCE = "./resources/data/books.txt";
-    
+    private static final String RESOURCE = LibraryData.dataFiles.get(1).toString();
+
     @Override
     public void loadData(Library library) throws IOException, LibraryException {
         try (Scanner sc = new Scanner(new File(RESOURCE))) {
