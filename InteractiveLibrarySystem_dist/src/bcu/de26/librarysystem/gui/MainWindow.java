@@ -7,13 +7,14 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.UIManager;
 
 import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
-
+import bcu.de26.librarysystem.model.Patron;
 public class MainWindow extends JFrame implements ActionListener {
 
     private JMenuBar menuBar;
@@ -143,7 +144,7 @@ public class MainWindow extends JFrame implements ActionListener {
             
             
         } else if (ae.getSource() == memView) {
-            
+            displayPatrons();
             
         } else if (ae.getSource() == memAdd) {
             
@@ -173,4 +174,27 @@ public class MainWindow extends JFrame implements ActionListener {
         this.getContentPane().add(new JScrollPane(table));
         this.revalidate();
     }	
+
+    public void displayPatrons() {
+        List<Patron> patronList = library.getPatrons();
+
+        String[] columns = {"ID", "Name", "Phone", "Email", "Books on loan"};
+
+        Object[][] rows = new Object[patronList.size()][columns.length];
+        for (int i = 0; i < patronList.size(); i++) {
+            Patron patron = patronList.get(i);
+            rows[i][0] = patron.getId();
+            rows[i][1] = patron.getName();
+            rows[i][2] = patron.getPhone();
+            rows[i][3] = patron.getEmail();
+            rows[i][4] = patron.getBooks().size();
+        }
+
+        JTable table = new JTable(rows, columns);
+        table.setDefaultEditor(Object.class, null);
+        this.getContentPane().removeAll();
+        this.getContentPane().add(new JScrollPane(table));
+        this.revalidate();
+        this.repaint();
+    }
 }
