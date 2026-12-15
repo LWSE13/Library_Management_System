@@ -10,7 +10,11 @@ import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.UIManager;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.JOptionPane;
 
+import bcu.de26.librarysystem.model.Patron;
 import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
 
@@ -169,6 +173,31 @@ public class MainWindow extends JFrame implements ActionListener {
         }
 
         JTable table = new JTable(data, columns);
+        //6.1 Listen for mouse clicks on the books table
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                //which row was clicked (-1 means no row was clicked)
+                int row = table.getSelectedRow();
+                if (row == -1) {
+                    return; //No row was clicked so dont do anything
+                }
+                //rows are in the same order as the bookslist so the row number can be used to get the book from the list
+                Book book = booksList.get(row);
+                //only shows the popup if the book is on loan
+                if (book.isOnLoan()) {
+                    //follows the book to the loan to the patron who borrowed it
+                    Patron patron = book.getLoan().getPatron();
+                    //make the message with the patron name and phone number
+                    String message = "Name: " + patron.getName() 
+                            + "\nPhone: " + patron.getPhone()
+                            + "\nDue Date: " + book.getDueDate();
+                    
+                    //shows a popup with the patron name and phone number
+                    JOptionPane.showMessageDialog(MainWindow.this, message, "Borrowed By", JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+        });
         this.getContentPane().removeAll();
         this.getContentPane().add(new JScrollPane(table));
         this.revalidate();
