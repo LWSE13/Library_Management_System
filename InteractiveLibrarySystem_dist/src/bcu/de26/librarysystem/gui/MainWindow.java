@@ -13,12 +13,10 @@ import javax.swing.JTable;
 import javax.swing.UIManager;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.JOptionPane;
 
 import bcu.de26.librarysystem.model.Patron;
 import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
-import bcu.de26.librarysystem.model.Patron;
 public class MainWindow extends JFrame implements ActionListener {
 
     private JMenuBar menuBar;
@@ -189,12 +187,13 @@ public class MainWindow extends JFrame implements ActionListener {
                 if (book.isOnLoan()) {
                     //follows the book to the loan to the patron who borrowed it
                     Patron patron = book.getLoan().getPatron();
-                    //make the message with the patron name and phone number
+                    //make the message with the patron name, phone number, email and due date
                     String message = "Name: " + patron.getName() 
                             + "\nPhone: " + patron.getPhone()
+                            + "\nEmail: " + patron.getEmail()
                             + "\nDue Date: " + book.getDueDate();
                     
-                    //shows a popup with the patron name and phone number
+                    //shows a popup with the patron name, phone number, email and due date
                     JOptionPane.showMessageDialog(MainWindow.this, message, "Borrowed By", JOptionPane.INFORMATION_MESSAGE);
                 }
             }
