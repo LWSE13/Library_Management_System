@@ -8,6 +8,7 @@ import bcu.de26.librarysystem.model.Library;
 import bcu.de26.librarysystem.model.Patron;
 
 public class BorrowBook implements Command {
+    
     private final int patronId;
     private final int bookId;
 
@@ -25,4 +26,9 @@ public class BorrowBook implements Command {
         library.addLoan(book.getLoan());
         System.out.println(patron.getName() + " Borrowed " + book.getTitle() + " due " + dueDate);
     }
-}    
+
+    @Override
+    public boolean changesState() {
+        return true;
+    }
+}

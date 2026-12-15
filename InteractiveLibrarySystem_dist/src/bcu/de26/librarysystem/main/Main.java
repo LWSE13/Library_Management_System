@@ -26,12 +26,11 @@ public class Main {
 
             try {
                 Command command = CommandParser.parse(line);
-                command.execute(library, LocalDate.now());                
+                CommandRunner.run(command, library, LocalDate.now());
             } catch (LibraryException ex) {
                 System.out.println(ex.getMessage());
             }
         }
-        LibraryData.store(library);
         System.exit(0);
     }
 }

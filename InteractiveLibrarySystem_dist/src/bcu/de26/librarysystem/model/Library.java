@@ -77,4 +77,13 @@ public class Library {
         // If we do 8.1, keep the loan and mark it as returned instead.    
         loans.remove(loan.getBook().getId());
     }
+
+    public void replaceWith(Library other) {
+        patrons.clear();
+        books.clear();
+        loans.clear();
+        patrons.putAll(other.patrons);
+        books.putAll(other.books);
+        loans.putAll(other.loans);
+    }
 }

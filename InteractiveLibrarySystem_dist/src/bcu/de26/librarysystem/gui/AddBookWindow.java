@@ -16,6 +16,7 @@ import javax.swing.UIManager;
 
 import bcu.de26.librarysystem.commands.AddBook;
 import bcu.de26.librarysystem.commands.Command;
+import bcu.de26.librarysystem.main.CommandRunner;
 import bcu.de26.librarysystem.main.LibraryException;
 
 public class AddBookWindow extends JFrame implements ActionListener {
@@ -23,6 +24,7 @@ public class AddBookWindow extends JFrame implements ActionListener {
     private MainWindow mw;
     private JTextField titleText = new JTextField();
     private JTextField authText = new JTextField();
+    private JTextField pubText = new JTextField();
     private JTextField pubDateText = new JTextField();
 
     private JButton addBtn = new JButton("Add");
@@ -53,6 +55,8 @@ public class AddBookWindow extends JFrame implements ActionListener {
         topPanel.add(titleText);
         topPanel.add(new JLabel("Author : "));
         topPanel.add(authText);
+        topPanel.add(new JLabel("Publisher : "));
+        topPanel.add(pubText);
         topPanel.add(new JLabel("Publishing Date : "));
         topPanel.add(pubDateText);
 
@@ -87,10 +91,11 @@ public class AddBookWindow extends JFrame implements ActionListener {
         try {
             String title = titleText.getText();
             String author = authText.getText();
+            String publisher = pubText.getText();
             String publicationYear = pubDateText.getText();
             // create and execute the AddBook Command
-            Command addBook = new AddBook(title, author, publicationYear);
-            addBook.execute(mw.getLibrary(), LocalDate.now());
+            Command addBook = new AddBook(title, author, publisher, publicationYear);
+            CommandRunner.run(addBook, mw.getLibrary(), LocalDate.now());
             // refresh the view with the list of books
             mw.displayBooks();
             // hide (close) the AddBookWindow
@@ -99,5 +104,4 @@ public class AddBookWindow extends JFrame implements ActionListener {
             JOptionPane.showMessageDialog(this, ex, "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
 }
