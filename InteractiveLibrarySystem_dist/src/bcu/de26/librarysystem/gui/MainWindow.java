@@ -11,7 +11,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.UIManager;
-
+import java.time.LocalDate;
+import bcu.de26.librarysystem.commands.ListPatrons;
+import bcu.de26.librarysystem.main.CommandRunner;
+import bcu.de26.librarysystem.main.LibraryException;
 import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
 import bcu.de26.librarysystem.model.Patron;
@@ -176,7 +179,20 @@ public class MainWindow extends JFrame implements ActionListener {
     }	
 
     public void displayPatrons() {
-        List<Patron> patronList = library.getPatrons();
+        // specifies not to print tot terminal, allowing for the gui operation
+        ListPatrons command = new ListPatrons(false);
+        // run the listPatrons command, read from the library and today's date. 
+        // Date is actually useless but is a required param with commandrunner
+        try {
+            CommandRunner.run(command, library, LocalDate.now());
+            // catch block for error handling
+        } catch (LibraryException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Could not display patrons", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        List<Patron> patronList = command.getPatrons();
 
         String[] columns = {"ID", "Name", "Phone", "Email", "Books on loan"};
 
