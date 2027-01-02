@@ -21,6 +21,9 @@ import bcu.de26.librarysystem.main.CommandRunner;
 import bcu.de26.librarysystem.main.LibraryException;
 import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
+import bcu.de26.librarysystem.model.Loan;
+import bcu.de26.librarysystem.commands.ShowBookBorrower;
+
 public class MainWindow extends JFrame implements ActionListener {
 
     private JMenuBar menuBar;
@@ -166,7 +169,7 @@ public class MainWindow extends JFrame implements ActionListener {
         // headers for the table
         String[] columns = new String[]{"Title", "Author", "Pub Date", "Status"};
 
-        Object[][] data = new Object[booksList.size()][6];
+        Object[][] data = new Object[booksList.size()][columns.length];
         for (int i = 0; i < booksList.size(); i++) {
             Book book = booksList.get(i);
             data[i][0] = book.getTitle();
@@ -185,21 +188,43 @@ public class MainWindow extends JFrame implements ActionListener {
                 if (row == -1) {
                     return; //No row was clicked so dont do anything
                 }
+
+                // conditional to check for multiple selected rows
+                if (table.getSelectedRowCount()>1) {
+                    return;
+                }
+
                 //rows are in the same order as the bookslist so the row number can be used to get the book from the list
                 Book book = booksList.get(row);
                 //only shows the popup if the book is on loan
-                if (book.isOnLoan()) {
-                    //follows the book to the loan to the patron who borrowed it
-                    Patron patron = book.getLoan().getPatron();
-                    //make the message with the patron name, phone number, email and due date
-                    String message = "Name: " + patron.getName() 
-                            + "\nPhone: " + patron.getPhone()
-                            + "\nEmail: " + patron.getEmail()
-                            + "\nDue Date: " + book.getDueDate();
-                    
-                    //shows a popup with the patron name, phone number, email and due date
-                    JOptionPane.showMessageDialog(MainWindow.this, message, "Borrowed By", JOptionPane.INFORMATION_MESSAGE);
+                // run showBookBorrower command with selected book's id
+                ShowBookBorrower command = new ShowBookBorrower(book.getId());
+                // run command, catch and display exception in new pop up if and error is occured
+                try {
+                    CommandRunner.run(command, library, LocalDate.now());
+                } catch (LibraryException ex) {
+                    JOptionPane.showMessageDialog(MainWindow.this, ex.getMessage());
+                    return;
                 }
+                //get loan
+                Loan loan = command.getLoan();
+                if (loan == null) {
+                    return;
+                }
+                // then get patron
+                Patron patron = loan.getPatron();
+                // build message with loan and patron details
+                String message = "Name: " + patron.getName() + "\n"
+                + "Email: " + patron.getEmail() + "\n"
+                + "Phone Number: " + patron.getPhone() + "\n"
+                + "Due date: " + loan.getDueDate();
+                // display message
+                JOptionPane.showMessageDialog(
+                    MainWindow.this,
+                    message,
+                    "Borrowed By",
+                    JOptionPane.INFORMATION_MESSAGE
+                );
             }
         });
         this.getContentPane().removeAll();
