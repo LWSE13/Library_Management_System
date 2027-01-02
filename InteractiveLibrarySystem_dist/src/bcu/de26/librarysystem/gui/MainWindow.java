@@ -11,13 +11,16 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.UIManager;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import bcu.de26.librarysystem.model.Patron;
 import java.time.LocalDate;
 import bcu.de26.librarysystem.commands.ListPatrons;
 import bcu.de26.librarysystem.main.CommandRunner;
 import bcu.de26.librarysystem.main.LibraryException;
 import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
-import bcu.de26.librarysystem.model.Patron;
 public class MainWindow extends JFrame implements ActionListener {
 
     private JMenuBar menuBar;
@@ -173,6 +176,32 @@ public class MainWindow extends JFrame implements ActionListener {
         }
 
         JTable table = new JTable(data, columns);
+        //6.1 Listen for mouse clicks on the books table
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                //which row was clicked (-1 means no row was clicked)
+                int row = table.getSelectedRow();
+                if (row == -1) {
+                    return; //No row was clicked so dont do anything
+                }
+                //rows are in the same order as the bookslist so the row number can be used to get the book from the list
+                Book book = booksList.get(row);
+                //only shows the popup if the book is on loan
+                if (book.isOnLoan()) {
+                    //follows the book to the loan to the patron who borrowed it
+                    Patron patron = book.getLoan().getPatron();
+                    //make the message with the patron name, phone number, email and due date
+                    String message = "Name: " + patron.getName() 
+                            + "\nPhone: " + patron.getPhone()
+                            + "\nEmail: " + patron.getEmail()
+                            + "\nDue Date: " + book.getDueDate();
+                    
+                    //shows a popup with the patron name, phone number, email and due date
+                    JOptionPane.showMessageDialog(MainWindow.this, message, "Borrowed By", JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+        });
         this.getContentPane().removeAll();
         this.getContentPane().add(new JScrollPane(table));
         this.revalidate();
