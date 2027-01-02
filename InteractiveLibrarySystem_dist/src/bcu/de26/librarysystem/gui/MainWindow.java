@@ -15,6 +15,10 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import bcu.de26.librarysystem.model.Patron;
+import java.time.LocalDate;
+import bcu.de26.librarysystem.commands.ListPatrons;
+import bcu.de26.librarysystem.main.CommandRunner;
+import bcu.de26.librarysystem.main.LibraryException;
 import bcu.de26.librarysystem.model.Book;
 import bcu.de26.librarysystem.model.Library;
 public class MainWindow extends JFrame implements ActionListener {
@@ -149,7 +153,7 @@ public class MainWindow extends JFrame implements ActionListener {
             displayPatrons();
             
         } else if (ae.getSource() == memAdd) {
-            
+            new AddPatronWindow(this);
             
         } else if (ae.getSource() == memDel) {
             
@@ -204,7 +208,20 @@ public class MainWindow extends JFrame implements ActionListener {
     }	
 
     public void displayPatrons() {
-        List<Patron> patronList = library.getPatrons();
+        // specifies not to print tot terminal, allowing for the gui operation
+        ListPatrons command = new ListPatrons(false);
+        // run the listPatrons command, read from the library and today's date. 
+        // Date is actually useless but is a required param with commandrunner
+        try {
+            CommandRunner.run(command, library, LocalDate.now());
+            // catch block for error handling
+        } catch (LibraryException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Could not display patrons", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        List<Patron> patronList = command.getPatrons();
 
         String[] columns = {"ID", "Name", "Phone", "Email", "Books on loan"};
 
